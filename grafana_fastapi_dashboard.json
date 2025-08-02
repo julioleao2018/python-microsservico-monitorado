@@ -1,0 +1,72 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": null,
+    "title": "FastAPI - Monitoramento",
+    "tags": [
+      "fastapi",
+      "prometheus"
+    ],
+    "timezone": "browser",
+    "schemaVersion": 36,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Total de Requisi\u00e7\u00f5es",
+        "id": 1,
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "expr": "http_requests_total",
+            "legendFormat": "{{method}} {{status}}",
+            "interval": "",
+            "refId": "A"
+          }
+        ],
+        "lines": true,
+        "linewidth": 1,
+        "fill": 1,
+        "tooltip": {
+          "shared": true,
+          "sort": 0,
+          "value_type": "individual"
+        }
+      },
+      {
+        "type": "graph",
+        "title": "Dura\u00e7\u00e3o das Requisi\u00e7\u00f5es (segundos)",
+        "id": 2,
+        "gridPos": {
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "h": 8
+        },
+        "targets": [
+          {
+            "expr": "rate(http_request_duration_seconds_sum[1m])",
+            "legendFormat": "{{method}}",
+            "interval": "",
+            "refId": "A"
+          }
+        ],
+        "lines": true,
+        "linewidth": 1,
+        "fill": 1,
+        "tooltip": {
+          "shared": true,
+          "sort": 0,
+          "value_type": "individual"
+        }
+      }
+    ]
+  },
+  "overwrite": true
+}
